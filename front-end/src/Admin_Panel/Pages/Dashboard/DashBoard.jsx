@@ -4,35 +4,71 @@ import SideBar from '../../Sidebar/SideBar';
 import Chart from 'chart.js/auto';
 import { getAdminDashboard } from '../../../AdminAPI/adminApi';
 
-/* ── Colour palette ── */
-const GOLD  = '#c8a96e';
-const TEAL  = '#4aaa92';
-const BLUE  = '#5b9bc8';
-const DARK  = '#0a0a0d';
+/* ── Awesomic Editorial Zinc Palette ── */
+const OBSIDIAN = '#09090b';
+const IRON = '#3f3f46';
+const FOG = '#71717a';
+const MIST = '#d4d4d8';
+const EMBER = '#ff5a00';
+const SNOW = '#ffffff';
 
-Chart.defaults.color       = '#8a8070';
-Chart.defaults.borderColor = 'rgba(255,255,255,0.05)';
-Chart.defaults.font.family = "'Outfit', sans-serif";
-Chart.defaults.font.size   = 11;
+Chart.defaults.color = FOG;
+Chart.defaults.borderColor = '#ececee';
+Chart.defaults.font.family = "'Cosmica', 'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
 
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-const S_MAP = { pending:'s-pending', confirmed:'s-confirmed', delivered:'s-delivered', cancelled:'s-cancelled', paid:'s-confirmed' };
+const S_MAP = {
+  pending: 's-pending',
+  confirmed: 's-confirmed',
+  delivered: 's-delivered',
+  cancelled: 's-cancelled',
+  paid: 's-confirmed',
+};
+
+const KPI_ICONS = {
+  users: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+  ),
+  orders: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+      <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+      <rect x="9" y="3" width="6" height="4" rx="1" />
+      <path d="M9 12h6M9 16h4" />
+    </svg>
+  ),
+  vehicles: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+      <path d="M14 16H9m10 0h3v-3.15a1 1 0 00-.84-.99L16 11l-2.7-3.6a1 1 0 00-.8-.4H5.24a2 2 0 00-1.8 1.1l-.8 1.63A6 6 0 002 12.42V16h2" />
+      <circle cx="6.5" cy="16.5" r="2.5" />
+      <circle cx="16.5" cy="16.5" r="2.5" />
+    </svg>
+  ),
+  revenue: (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+      <line x1="12" y1="1" x2="12" y2="23" />
+      <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+    </svg>
+  ),
+};
 
 export default function DashBoard() {
   const donutRef = useRef(null);
-  const lineRef  = useRef(null);
-  const barRef   = useRef(null);
+  const lineRef = useRef(null);
+  const barRef = useRef(null);
   const polarRef = useRef(null);
 
-  // ✅ All useState hooks INSIDE the component
-  const [users,          setUsers]          = useState(0);
-  const [products,       setProducts]       = useState(0);
-  const [orders,         setOrders]         = useState([]);
-  const [revenue,        setRevenue]        = useState(0);
+  const [users, setUsers] = useState(0);
+  const [products, setProducts] = useState(0);
+  const [orders, setOrders] = useState([]);
+  const [revenue, setRevenue] = useState(0);
   const [monthlyRevenue, setMonthlyRevenue] = useState(new Array(12).fill(0));
-  const [monthlyOrders,  setMonthlyOrders]  = useState(new Array(12).fill(0));
-  const [statusCounts,   setStatusCounts]   = useState({});
+  const [monthlyOrders, setMonthlyOrders] = useState(new Array(12).fill(0));
+  const [statusCounts, setStatusCounts] = useState({});
 
   useEffect(() => {
     async function load() {
@@ -50,11 +86,10 @@ export default function DashBoard() {
     load();
   }, []);
 
-  /* Gradient fill helper */
-  function mkGrad(ctx, r, g, b, top = 0.2, bot = 0) {
-    const gr = ctx.createLinearGradient(0, 0, 0, 270);
-    gr.addColorStop(0, `rgba(${r},${g},${b},${top})`);
-    gr.addColorStop(1, `rgba(${r},${g},${b},${bot})`);
+  function mkGrad(ctx) {
+    const gr = ctx.createLinearGradient(0, 0, 0, 240);
+    gr.addColorStop(0, 'rgba(9, 9, 11, 0.1)');
+    gr.addColorStop(1, 'rgba(9, 9, 11, 0)');
     return gr;
   }
 
@@ -70,22 +105,26 @@ export default function DashBoard() {
         labels: ['Users', 'Vehicles', 'Orders'],
         datasets: [{
           data: [users || 1, products || 1, orders.length || 1],
-          backgroundColor: [BLUE, GOLD, TEAL],
-          borderColor: [DARK, DARK, DARK],
-          borderWidth: 3, hoverOffset: 8,
+          backgroundColor: [OBSIDIAN, IRON, EMBER],
+          borderColor: [SNOW, SNOW, SNOW],
+          borderWidth: 3,
+          hoverOffset: 6,
         }],
       },
       options: {
-        cutout: '70%',
+        cutout: '72%',
         plugins: {
-          legend: { position: 'bottom', labels: { padding: 16, boxWidth: 9, usePointStyle: true, pointStyle: 'circle' } },
+          legend: {
+            position: 'bottom',
+            labels: { padding: 16, boxWidth: 8, usePointStyle: true, pointStyle: 'circle' },
+          },
         },
-        animation: { animateRotate: true, duration: 1000 },
+        animation: { animateRotate: true, duration: 800 },
       },
     });
   }, [users, products, orders]);
 
-  /* 2. Line — revenue (real data) */
+  /* 2. Line — revenue */
   useEffect(() => {
     const c = lineRef.current;
     if (!c) return;
@@ -97,32 +136,35 @@ export default function DashBoard() {
         labels: MONTHS,
         datasets: [{
           label: 'Revenue',
-          data: monthlyRevenue,   // ✅ only one data key, using real data
-          borderColor: BLUE,
-          backgroundColor: mkGrad(ctx, 91, 155, 200, 0.16, 0),
-          fill: true, tension: 0.44,
-          pointBackgroundColor: BLUE,
-          pointBorderColor: DARK,
-          pointBorderWidth: 2, pointRadius: 3, pointHoverRadius: 6,
-          borderWidth: 2.5,
+          data: monthlyRevenue,
+          borderColor: OBSIDIAN,
+          backgroundColor: mkGrad(ctx),
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: OBSIDIAN,
+          pointBorderColor: SNOW,
+          pointBorderWidth: 2,
+          pointRadius: 3,
+          pointHoverRadius: 5,
+          borderWidth: 2,
         }],
       },
       options: {
         responsive: true,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { color: 'rgba(91,155,200,0.06)' }, ticks: { font: { size: 10 }, color: '#6a6060' } },
+          x: { grid: { color: '#ececee' }, ticks: { font: { size: 11 }, color: FOG } },
           y: {
-            grid: { color: 'rgba(91,155,200,0.06)' },
-            ticks: { font: { size: 10 }, color: BLUE, callback: v => '$' + (v/1000).toFixed(0) + 'k' },
+            grid: { color: '#ececee' },
+            ticks: { font: { size: 11 }, color: FOG, callback: v => '$' + (v / 1000).toFixed(0) + 'k' },
           },
         },
-        animation: { duration: 1100 },
+        animation: { duration: 900 },
       },
     });
-  }, [monthlyRevenue]);  // ✅ re-renders when real data arrives
+  }, [monthlyRevenue]);
 
-  /* 3. Bar — orders (real data) */
+  /* 3. Bar — orders */
   useEffect(() => {
     const c = barRef.current;
     if (!c) return;
@@ -133,42 +175,38 @@ export default function DashBoard() {
         labels: MONTHS,
         datasets: [{
           label: 'Orders',
-          data: monthlyOrders,   // ✅ only one data key, using real data
-          backgroundColor: monthlyOrders.map((_, i) =>   // ✅ no more mockOrders reference
-            i === monthlyOrders.length - 1 ? TEAL : 'rgba(74,170,146,0.24)'),
+          data: monthlyOrders,
+          backgroundColor: monthlyOrders.map((_, i) =>
+            i === monthlyOrders.length - 1 ? EMBER : MIST),
           borderColor: 'transparent',
-          borderRadius: 6, borderSkipped: false,
-          hoverBackgroundColor: '#6dc9b4',
+          borderRadius: 6,
+          borderSkipped: false,
+          hoverBackgroundColor: OBSIDIAN,
         }],
       },
       options: {
         responsive: true,
         plugins: { legend: { display: false } },
         scales: {
-          x: { grid: { display: false }, ticks: { font: { size: 10 }, color: '#6a6060' } },
+          x: { grid: { display: false }, ticks: { font: { size: 11 }, color: FOG } },
           y: {
-            grid: { color: 'rgba(74,170,146,0.07)' },
-            ticks: { font: { size: 10 }, color: TEAL, stepSize: 3 },
+            grid: { color: '#ececee' },
+            ticks: { font: { size: 11 }, color: FOG, stepSize: 3 },
           },
         },
-        animation: { duration: 1000 },
+        animation: { duration: 900 },
       },
     });
-  }, [monthlyOrders]);  // ✅ re-renders when real data arrives
+  }, [monthlyOrders]);
 
-  /* 4. Polar — order status (real data) */
+  /* 4. Polar — order status */
   useEffect(() => {
     const c = polarRef.current;
     if (!c || !Object.keys(statusCounts).length) return;
     if (c._ch) c._ch.destroy();
-    const labels = Object.keys(statusCounts);    // ✅ uses statusCounts directly, not the deleted `counts`
-    const vals   = Object.values(statusCounts);
-    const cols = [
-      'rgba(200,169,110,0.5)',
-      'rgba(91,155,200,0.5)',
-      'rgba(74,170,146,0.5)',
-      'rgba(200,80,80,0.5)',
-    ];
+    const labels = Object.keys(statusCounts);
+    const vals = Object.values(statusCounts);
+    const cols = [OBSIDIAN, IRON, FOG, EMBER];
     c._ch = new Chart(c.getContext('2d'), {
       type: 'polarArea',
       data: {
@@ -176,21 +214,25 @@ export default function DashBoard() {
         datasets: [{
           data: vals,
           backgroundColor: cols.slice(0, labels.length),
-          borderColor: DARK, borderWidth: 2,
+          borderColor: SNOW,
+          borderWidth: 2,
         }],
       },
       options: {
         responsive: true,
         plugins: {
-          legend: { position: 'bottom', labels: { padding: 14, boxWidth: 9, usePointStyle: true, pointStyle: 'circle' } },
+          legend: {
+            position: 'bottom',
+            labels: { padding: 14, boxWidth: 8, usePointStyle: true, pointStyle: 'circle' },
+          },
         },
         scales: {
-          r: { grid: { color: 'rgba(91,155,200,0.08)' }, ticks: { display: false } },
+          r: { grid: { color: '#ececee' }, ticks: { display: false } },
         },
-        animation: { duration: 900 },
+        animation: { duration: 800 },
       },
     });
-  }, [statusCounts]);  // ✅ re-renders when real data arrives
+  }, [statusCounts]);
 
   const totalItems = users + products + orders.length;
 
@@ -198,8 +240,6 @@ export default function DashBoard() {
     <div className="d-cont">
       <SideBar />
       <div className="dashboar-body">
-
-        {/* Header */}
         <div className="db-page-header">
           <div className="db-title-group">
             <span className="db-eyebrow">Admin Panel</span>
@@ -213,13 +253,13 @@ export default function DashBoard() {
         {/* KPI cards */}
         <div className="kpi-cards">
           {[
-            { icon:'👤', label:'Total Users',    value: users,                                  sub:'Registered accounts' },
-            { icon:'📋', label:'Total Orders',   value: orders.length,                          sub:'All time' },
-            { icon:'🚗', label:'Total Vehicles', value: products,                               sub:'In inventory' },
-            { icon:'💰', label:'Total Revenue',  value: `$${Number(revenue).toLocaleString()}`, sub:'Gross earnings' },
-          ].map(({ icon, label, value, sub }) => (
+            { iconKey: 'users', label: 'Total Users', value: users, sub: 'Registered accounts' },
+            { iconKey: 'orders', label: 'Total Orders', value: orders.length, sub: 'All time' },
+            { iconKey: 'vehicles', label: 'Total Vehicles', value: products, sub: 'In inventory' },
+            { iconKey: 'revenue', label: 'Total Revenue', value: `$${Number(revenue).toLocaleString()}`, sub: 'Gross earnings' },
+          ].map(({ iconKey, label, value, sub }) => (
             <div className="kpi-card" key={label}>
-              <div className="kpi-icon">{icon}</div>
+              <div className="kpi-icon">{KPI_ICONS[iconKey]}</div>
               <div className="kpi-label">{label}</div>
               <div className="kpi-value">{value}</div>
               <div className="kpi-sub">{sub}</div>
@@ -235,7 +275,7 @@ export default function DashBoard() {
                 <span className="chart-eyebrow">Financial</span>
                 <span className="chart-title">Revenue Trend</span>
               </div>
-              <span className="chart-tag">2025</span>
+              <span className="chart-tag">2026</span>
             </div>
             <div className="chart-wrap" style={{ height: 228 }}>
               <canvas ref={lineRef} />
@@ -247,7 +287,7 @@ export default function DashBoard() {
                 <span className="chart-eyebrow">Activity</span>
                 <span className="chart-title">Monthly Orders</span>
               </div>
-              <span className="chart-tag">2025</span>
+              <span className="chart-tag">2026</span>
             </div>
             <div className="chart-wrap" style={{ height: 228 }}>
               <canvas ref={barRef} />
@@ -288,7 +328,6 @@ export default function DashBoard() {
         {/* Recent orders */}
         <div className="section-head">
           <span className="section-eyebrow">Recent Orders</span>
-          <div className="section-rule" />
         </div>
 
         <div className="table-wrap">
@@ -317,7 +356,6 @@ export default function DashBoard() {
             </tbody>
           </table>
         </div>
-
       </div>
     </div>
   );

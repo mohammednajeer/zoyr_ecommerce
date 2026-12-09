@@ -5,19 +5,19 @@ import { useNavigate } from 'react-router-dom';
 
 /* ── Payment status config ── */
 const STATUS_CONFIG = {
-  pending:   { label: 'Pending',   color: '#e8aa40', bg: 'rgba(232,170,64,0.08)',  border: 'rgba(232,170,64,0.25)'  },
-  confirmed: { label: 'Confirmed', color: '#60a8dc', bg: 'rgba(96,168,220,0.08)',  border: 'rgba(96,168,220,0.25)'  },
-  delivered: { label: 'Delivered', color: '#6fcf97', bg: 'rgba(111,207,151,0.08)', border: 'rgba(111,207,151,0.25)' },
-  cancelled: { label: 'Cancelled', color: '#d97060', bg: 'rgba(217,112,96,0.08)',  border: 'rgba(217,112,96,0.25)'  },
-  paid:      { label: 'Paid',      color: '#c8a96e', bg: 'rgba(200,169,110,0.08)', border: 'rgba(200,169,110,0.25)' },
+  pending:   { label: 'Pending',   color: '#3f3f46', bg: '#f4f4f5', border: '#ececee' },
+  confirmed: { label: 'Confirmed', color: '#ffffff', bg: '#3f3f46', border: '#3f3f46' },
+  delivered: { label: 'Delivered', color: '#ffffff', bg: '#09090b', border: '#09090b' },
+  cancelled: { label: 'Cancelled', color: '#ffffff', bg: '#ff5a00', border: '#ff5a00' },
+  paid:      { label: 'Paid',      color: '#ffffff', bg: '#09090b', border: '#09090b' },
 };
 
 /* ── Order/fulfillment status config ── */
 const ORDER_STATUS_CONFIG = {
-  progress:    { label: 'In Progress', color: '#5b9bc8', bg: 'rgba(91,155,200,0.08)',  border: 'rgba(91,155,200,0.25)'  },
-  delayed:     { label: 'Delayed',     color: '#c8a96e', bg: 'rgba(200,169,110,0.08)', border: 'rgba(200,169,110,0.25)' },
-  cancelled:   { label: 'Cancelled',   color: '#d97060', bg: 'rgba(217,112,96,0.08)',  border: 'rgba(217,112,96,0.25)'  },
-  handed_over: { label: 'Handed Over', color: '#6fcf97', bg: 'rgba(111,207,151,0.08)', border: 'rgba(111,207,151,0.25)' },
+  progress:    { label: 'In Progress', color: '#18181b', bg: '#ffffff', border: '#ececee' },
+  delayed:     { label: 'Delayed',     color: '#ffffff', bg: '#ff5a00', border: '#ff5a00' },
+  cancelled:   { label: 'Cancelled',   color: '#ffffff', bg: '#27272a', border: '#27272a' },
+  handed_over: { label: 'Handed Over', color: '#ffffff', bg: '#09090b', border: '#09090b' },
 };
 
 function StatusBadge({ status }) {

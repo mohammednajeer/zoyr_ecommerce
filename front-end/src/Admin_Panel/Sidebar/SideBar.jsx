@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import './SideBar.css'
-import logo       from '../../assets/Screenshot 2025-09-21 153022.png'
+import logo       from '../../assets/logoblack.png'
 import DBlogo     from '../../assets/dashboard.png'
 import vehicles   from '../../assets/fleet-management.png'
 import users      from '../../assets/group.png'

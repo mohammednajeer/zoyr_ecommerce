@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap');
-
 .ls-wrap {
-  position: fixed; inset: 0; z-index: 9999;
-  background: #080808;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--surface-canvas);
   display: flex;
-  align-items: center; justify-content: center;
-  transition: opacity 0.55s ease;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.45s ease;
 }
 
 .ls-out {
@@ -13,13 +14,12 @@
   pointer-events: none;
 }
 
-/* ── Emblem row ── */
 .ls-emblem {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 28px;
   opacity: 0;
-  animation: emblemIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  animation: emblemIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
 }
 
 @keyframes emblemIn {
@@ -27,44 +27,39 @@
   to   { opacity: 1; transform: scale(1); }
 }
 
-/* ── Brand name ── */
 .ls-word {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3.8rem, 10vw, 7.5rem);
-  font-weight: 400;
-  letter-spacing: 0.22em;
-  color: #d8d3cb;
-  line-height: 1;
-  text-shadow: 0 0 80px rgba(220,215,205,0.08), 1px 1px 0 rgba(0,0,0,0.5);
+  font-family: var(--font-cosmica);
+  font-size: clamp(3rem, 8vw, 4rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--color-obsidian);
+  line-height: 1.12;
 }
 
-/* ── Wing groups ── */
 .ls-wings {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  width: clamp(70px, 11vw, 130px);
+  gap: 12px;
+  width: clamp(56px, 9vw, 108px);
 }
 
-/* Each line uses --w for its final width and --d for its delay */
 .ls-wing-line {
   height: 2px;
-  background: #c8c0b0;
+  background: var(--color-obsidian);
+  border-radius: var(--radius-pills);
   opacity: 0;
   width: var(--w, 100%);
   transform: scaleX(0);
-  animation: wingDraw 0.55s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0.9s) forwards;
+  animation: wingDraw 0.5s cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0.6s) forwards;
 }
 
-/* Left wings anchor to the right (draw inward) */
 .ls-wings-l { align-items: flex-end; }
 .ls-wings-l .ls-wing-line { transform-origin: right; }
 
-/* Right wings anchor to the left (draw inward) */
 .ls-wings-r { align-items: flex-start; }
 .ls-wings-r .ls-wing-line { transform-origin: left; }
 
 @keyframes wingDraw {
   from { opacity: 0; transform: scaleX(0); }
-  to   { opacity: 0.72; transform: scaleX(1); }
+  to   { opacity: 0.85; transform: scaleX(1); }
 }

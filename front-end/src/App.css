@@ -1,0 +1,35 @@
+/* Global App layout reset and Awesomic base helpers */
+#root {
+  min-height: 100vh;
+  background-color: var(--surface-canvas);
+  color: var(--color-graphite);
+  font-family: var(--font-cosmica);
+}
+
+.aw-admin-loading {
+  min-height: 100vh;
+  background: var(--surface-canvas);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--color-steel);
+  font-family: var(--font-cosmica);
+  font-size: 14px;
+}
+
+.aw-admin-spinner {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--color-cloud);
+  border-top-color: var(--color-obsidian);
+  border-radius: var(--radius-pills);
+  animation: awSpin 0.75s linear infinite;
+}
+
+@keyframes awSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

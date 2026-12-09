@@ -28,26 +28,26 @@ const STATUS_META = {
     label:   "In Progress",
     confirm: "Mark this order as In Progress?",
     detail:  "The order will be moved back to active processing.",
-    color:   "#5b9bc8",
+    color:   "#3f3f46",
   },
   delayed: {
     label:   "Delayed",
     confirm: "Mark this order as Delayed?",
     detail:  "The customer will see their order is delayed. You can still update the status later.",
-    color:   "#c8a96e",
+    color:   "#ff5a00",
   },
   cancelled: {
     label:   "Cancel Order",
     confirm: "Are you sure you want to CANCEL this order?",
     detail:  "This action is permanent and cannot be undone. The vehicle will be made available again.",
-    color:   "#d97070",
+    color:   "#ff5a00",
     danger:  true,
   },
   handed_over: {
     label:   "Handed Over",
     confirm: "Mark this order as Handed Over?",
     detail:  "Confirm that the vehicle has been physically handed over to the customer.",
-    color:   "#6fcf97",
+    color:   "#09090b",
   },
 };
 

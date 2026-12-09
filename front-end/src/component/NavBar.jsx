@@ -1,172 +1,182 @@
 import React, { useEffect, useState } from 'react';
 import logo from '../assets/logoblack.png';
-import logowhite from '../assets/Screenshot 2025-09-21 153022.png';
 import heart from "../assets/heart (1).png";
-import cartimg from "../assets/online-shopping.png";
-import car1 from '../assets/dollar.png'
+import car1 from '../assets/dollar.png';
 import './NavBar.css';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import axios from 'axios';
-import api from '../api/api'
-function NavBar(props) {
-  let nav = useNavigate();
+import api from '../api/api';
+
+function NavBar() {
+  const nav = useNavigate();
   const [loggedUser, setLoggedUser] = useState(null);
-
-  useEffect(() => {
-
-    async function checkAuth(){
-
-      try{
-
-        // CALL BACKEND PROFILE ENDPOINT
-        const res = await api.get("profile/", {
-          withCredentials: true
-        });
-
-        setLoggedUser(res.data);
-
-      }catch(err){
-
-        // token expired OR not logged
-        setLoggedUser(null);
-
-      }
-
-    }
-
-    checkAuth();
-
-  }, []);
-
-  
-  useEffect(() => {
-    if (!loggedUser) return;
-
-    const fetchCartCount = async () => {
-      try {
-        const res = await axios.get(`http://localhost:4000/Users/${loggedUser.id}`);
-        const userData = res.data;
-        const totalQuantity = userData.cart?.reduce((acc, item) => acc + item.quantity, 0) || 0;
-        setcartdata(totalQuantity);
-      } catch (err) {
-        console.error("Error fetching cart data:", err);
-      }
-    };
-
-    fetchCartCount(); 
-
-   
-    const handleCartUpdate = () => fetchCartCount();
-    window.addEventListener("cartUpdated", handleCartUpdate);
-
-    return () => window.removeEventListener("cartUpdated", handleCartUpdate);
-  }, [loggedUser]);
-
-const handleLogout = async () => {
-  try {
-    await api.post("logout/");
-  } catch (err) {
-    console.error("Logout error:", err);
-  }
-  nav("/login");
-  toast.dark("Logged out");
-};
-
-  const handleUserOption = (e) => {
-    const value = e.target.value;
-    // if (value === "orders") nav("/previousOrder");
-    if (value === "logout") handleLogout();
-    if (value == "profile") nav("/profile");
-  };
-
-  const scrollToAbout = (inp) => {
-    const aboutSection = document.getElementById("about");
-    const contactSection = document.getElementById("contact");
-    if (inp === "abt") aboutSection.scrollIntoView({ behavior: "smooth" });
-    if (inp === "cnt") contactSection.scrollIntoView({ behavior: "smooth" });
-  };
-
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
+    async function checkAuth() {
+      try {
+        const res = await api.get("profile/", { withCredentials: true });
+        setLoggedUser(res.data);
+      } catch {
+        setLoggedUser(null);
       }
+    }
+    checkAuth();
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await api.post("logout/");
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
+    nav("/login");
+    toast.dark("Logged out");
+  };
+
+  const handleUserOption = (e) => {
+    const value = e.target.value;
+    if (value === "logout") handleLogout();
+    if (value === "profile") nav("/profile");
+  };
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    } else {
+      nav("/");
+      setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }, 250);
+    }
+  };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 16);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className={`navbar ${scrolled ? 'scrolled' : ''} ${isOpen ? 'menu-open' : ''}`}>
-      {/* 3-Dot Mobile Toggle Button */}
-      <button className="mobile-menu-toggle" onClick={() => setIsOpen(!isOpen)} aria-label="Toggle Menu">
-        <span className="dot"></span>
-        <span className="dot"></span>
-        <span className="dot"></span>
-      </button>
+    <header className={`navbar ${scrolled ? 'scrolled' : ''} ${isOpen ? 'menu-open' : ''}`}>
+      <div className="navbar-inner">
+        {/* Left: Brand Logo */}
+        <div onClick={() => { nav("/"); setIsOpen(false); }} className="logocont">
+          <img src={logo} alt="ZOYR" />
+        </div>
 
-      <div className={`leftside ${isOpen ? 'open' : ''}`}>
-        <ul>
-          <li onClick={() => { nav("/product"); setIsOpen(false); }}>Cars</li>
-          <li onClick={() => { scrollToAbout("abt"); setIsOpen(false); }}>About</li>
-          <li onClick={() => { scrollToAbout("cnt"); setIsOpen(false); }}>Contact</li>
-        </ul>
-      </div>
+        {/* Center: Primary Navigation */}
+        <nav className={`leftside ${isOpen ? 'open' : ''}`} aria-label="Main navigation">
+          <ul>
+            <li onClick={() => { nav("/product"); setIsOpen(false); }}>Cars</li>
+            <li onClick={() => { scrollToSection("about"); setIsOpen(false); }}>About</li>
+            <li onClick={() => { scrollToSection("contact"); setIsOpen(false); }}>Contact</li>
+          </ul>
+        </nav>
 
-      <div onClick={() => { nav("/"); setIsOpen(false); }} className='logocont'>
-        <img src={props.color ? logowhite : logowhite} alt="Logo" />
-      </div>
+        {/* Right: Actions & Auth */}
+        <div className={`rightside ${isOpen ? 'open' : ''}`}>
+          <ul>
+            <li>
+              <button
+                type="button"
+                className="nav-icon-btn"
+                onClick={() => { nav('/wishlist'); setIsOpen(false); }}
+                aria-label="Wishlist"
+                title="Wishlist"
+              >
+                <img className="navimgs" src={heart} alt="Wishlist" />
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                className="nav-icon-btn"
+                onClick={() => { nav("/cart"); setIsOpen(false); }}
+                aria-label="Reservations"
+                title="Reserved vehicles"
+              >
+                <img className="navimgs" src={car1} alt="Reservations" />
+              </button>
+            </li>
+            <li className="nav-auth-cell">
+              {loggedUser ? (
+                <select className="user-select" onChange={handleUserOption} defaultValue="username">
+                  <option value="username" disabled>{loggedUser.username}</option>
+                  <option value="profile">Profile</option>
+                  <option value="logout">Logout</option>
+                </select>
+              ) : (
+                <div className="nav-auth-actions">
+                  <button
+                    type="button"
+                    className="nav-login-btn"
+                    onClick={() => { nav("/login"); setIsOpen(false); }}
+                  >
+                    Log in
+                  </button>
+                  <button
+                    type="button"
+                    className="nav-cta-pill"
+                    onClick={() => { nav("/signup"); setIsOpen(false); }}
+                  >
+                    Get started
+                  </button>
+                </div>
+              )}
+            </li>
+          </ul>
+        </div>
 
-      <div className={`rightside ${isOpen ? 'open' : ''}`}>
-        <ul>
-          <li>
-            <img className='navimgs' onClick={() => { nav('/wishlist'); setIsOpen(false); }} src={heart} alt="" />
-          </li>
-          <li>
-            <div className='cartdiv'>
-              <img className='navimgs' style={{height:"26px", width:"26px",}} onClick={() => { nav("/cart"); setIsOpen(false); }} src={car1} alt="" />
-            </div>
-          </li>
-          <li>
-            {loggedUser ? (
-              <select className="user-select" onChange={handleUserOption} defaultValue="username">
-                <option value="username" disabled>{loggedUser.username}</option>
-                <option value="profile">Profile</option>
-                <option value="logout">Logout</option>
-              </select>
-            ) : (
-              <span onClick={() => { nav("/login"); setIsOpen(false); }}>Login/Signup</span>
-            )}
-          </li>
-        </ul>
+        {/* Mobile Toggle */}
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle Menu"
+        >
+          <span className="dot" />
+          <span className="dot" />
+          <span className="dot" />
+        </button>
       </div>
 
       {/* Mobile Drawer Overlay */}
       <div className={`mobile-menu-drawer ${isOpen ? 'open' : ''}`}>
         <ul className="mobile-nav-links">
           <li onClick={() => { nav("/product"); setIsOpen(false); }}>Cars</li>
-          <li onClick={() => { scrollToAbout("abt"); setIsOpen(false); }}>About</li>
-          <li onClick={() => { scrollToAbout("cnt"); setIsOpen(false); }}>Contact</li>
+          <li onClick={() => { scrollToSection("about"); setIsOpen(false); }}>About</li>
+          <li onClick={() => { scrollToSection("contact"); setIsOpen(false); }}>Contact</li>
           <li onClick={() => { nav('/wishlist'); setIsOpen(false); }}>Wishlist</li>
-          <li onClick={() => { nav('/cart'); setIsOpen(false); }}>Cart</li>
-          <li>
-            {loggedUser ? (
-              <span onClick={() => { handleLogout(); setIsOpen(false); }} style={{color: "var(--peach, #eaa787)"}}>
-                Logout ({loggedUser.username})
-              </span>
-            ) : (
-              <span onClick={() => { nav("/login"); setIsOpen(false); }}>Login/Signup</span>
-            )}
-          </li>
+          <li onClick={() => { nav('/cart'); setIsOpen(false); }}>Reservations</li>
+          {loggedUser ? (
+            <>
+              <li onClick={() => { nav('/profile'); setIsOpen(false); }}>Profile ({loggedUser.username})</li>
+              <li className="mobile-logout-item" onClick={() => { handleLogout(); setIsOpen(false); }}>
+                Logout
+              </li>
+            </>
+          ) : (
+            <>
+              <li onClick={() => { nav("/login"); setIsOpen(false); }}>Log in</li>
+              <li>
+                <button
+                  type="button"
+                  className="nav-cta-pill"
+                  onClick={() => { nav("/signup"); setIsOpen(false); }}
+                >
+                  Get started
+                </button>
+              </li>
+            </>
+          )}
         </ul>
       </div>
-    </div>
+    </header>
   );
 }
 

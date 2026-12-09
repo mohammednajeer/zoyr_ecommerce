@@ -1,32 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap');
-
-/* ─── Tokens ────────────────────────────────────────── */
-:root {
-  --po-gold-1:  #c8a96e;
-  --po-gold-2:  #e8cc8a;
-  --po-border:  rgba(200,169,110,0.12);
-  --po-dark-2:  #161616;
-  --po-dark-3:  #1e1e1e;
-  --po-dark-4:  #2a2a2a;
-  --po-text:    #ede8df;
-  --po-grey:    #8a8070;
-  --po-muted:   #4a4540;
-  --po-ease:    0.3s cubic-bezier(0.4,0,0.2,1);
-}
-
-/* ─── Loading ───────────────────────────────────────── */
+/* ═══════════════════════════════════════════
+   PREVIOUS ORDERS — AWESOMIC EDITORIAL ZINC GRID
+═══════════════════════════════════════════ */
 .po-loading {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 80px 0;
+  padding: var(--spacing-64) 0;
   gap: 10px;
 }
 
 .po-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--po-gold-1);
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pills);
+  background: var(--color-obsidian);
   animation: poDotBounce 1.2s ease-in-out infinite;
 }
 
@@ -34,346 +21,243 @@
 .po-dot:nth-child(3) { animation-delay: 0.36s; }
 
 @keyframes poDotBounce {
-  0%,100% { transform: translateY(0); opacity: 0.3; }
-  50%      { transform: translateY(-9px); opacity: 1; }
+  0%, 100% { transform: translateY(0); opacity: 0.3; }
+  50% { transform: translateY(-8px); opacity: 1; }
 }
 
-/* ─── Empty state ───────────────────────────────────── */
 .po-empty {
+  background: var(--color-snow);
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius-cards);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 80px 20px;
+  gap: var(--spacing-12);
+  padding: var(--spacing-64) var(--spacing-24);
   text-align: center;
 }
 
 .po-empty-icon {
-  width: 64px; height: 64px;
-  border-radius: 50%;
-  background: var(--po-dark-3);
-  border: 1px solid var(--po-border);
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-icons);
+  background: var(--color-paper);
+  border: 1px solid var(--color-cloud);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 8px;
 }
 
-.po-empty-icon svg { width: 28px; height: 28px; color: var(--po-muted); }
+.po-empty-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-steel);
+}
 
 .po-empty-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--po-text);
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-obsidian);
 }
 
 .po-empty-sub {
-  font-size: 0.85rem;
-  color: var(--po-muted);
-  font-weight: 300;
-  letter-spacing: 0.03em;
+  font-size: 14px;
+  color: var(--color-fog);
 }
 
-/* ─── Order list ────────────────────────────────────── */
 .po-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  width: 100%;
+  gap: var(--spacing-16);
 }
 
-/* ─── Order card ────────────────────────────────────── */
 .po-card {
-  background: var(--po-dark-2);
-  border: 1px solid var(--po-border);
-  border-radius: 14px;
+  background: var(--color-snow);
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius-cards);
   overflow: hidden;
-  position: relative;
   cursor: pointer;
-  box-shadow:
-    0 0 0 1px rgba(0,0,0,0.4),
-    0 12px 40px rgba(0,0,0,0.45);
-  animation: poCardIn 0.5s cubic-bezier(0.16,1,0.3,1) both;
-  transition: border-color var(--po-ease), box-shadow var(--po-ease), transform var(--po-ease);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .po-card:hover {
-  border-color: rgba(200,169,110,0.28);
-  box-shadow:
-    0 0 0 1px rgba(0,0,0,0.4),
-    0 24px 60px rgba(0,0,0,0.55),
-    0 0 50px rgba(200,169,110,0.07);
-  transform: translateY(-3px);
+  border-color: var(--color-mist);
+  transform: translateY(-2px);
 }
 
-@keyframes poCardIn {
-  from { opacity: 0; transform: translateY(20px) scale(0.99); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
+.po-card-accent,
+.po-img-overlay {
+  display: none;
 }
 
-/* Top accent */
-.po-card-accent {
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 70px; height: 2px;
-  background: linear-gradient(90deg, transparent, var(--po-gold-1), transparent);
-  border-radius: 0 0 4px 4px;
-  opacity: 0;
-  transition: opacity var(--po-ease);
-}
-
-.po-card:hover .po-card-accent { opacity: 1; }
-
-/* ─── Card top row ──────────────────────────────────── */
 .po-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 24px;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-  background: rgba(0,0,0,0.2);
-  gap: 12px;
+  padding: 16px var(--card-padding);
+  border-bottom: 1px solid var(--color-cloud);
+  background: var(--surface-subtle-card);
+  gap: var(--spacing-12);
   flex-wrap: wrap;
 }
 
 .po-order-meta {
   display: flex;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: var(--spacing-12);
 }
 
 .po-order-id {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.1rem;
-  letter-spacing: 0.1em;
-  color: var(--po-text);
+  font-size: 15px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-obsidian);
 }
 
 .po-order-date {
-  font-size: 0.72rem;
-  color: var(--po-muted);
-  font-weight: 400;
-  letter-spacing: 0.04em;
+  font-size: 13px;
+  color: var(--color-fog);
 }
 
-/* Badges row — payment + order status side by side */
 .po-badges-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: var(--spacing-8);
 }
 
-/* Payment status badge */
-.po-status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 5px 13px;
-  border-radius: 20px;
-  border: 1px solid;
-  flex-shrink: 0;
-}
-
-.po-status-dot {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  animation: poDotPulse 2s ease-in-out infinite;
-}
-
-@keyframes poDotPulse {
-  0%,100% { opacity: 1; transform: scale(1); }
-  50%      { opacity: 0.4; transform: scale(0.7); }
-}
-
-/* Order/fulfillment status badge */
+.po-status-badge,
 .po-order-status-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  padding: 5px 13px;
-  border-radius: 4px;   /* square-ish to visually differ from the round payment badge */
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  padding: 4px 10px;
+  border-radius: var(--radius-badges);
   border: 1px solid;
-  flex-shrink: 0;
+}
+
+.po-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pills);
 }
 
 .po-order-status-icon {
-  font-size: 0.6rem;
-  opacity: 0.8;
+  font-size: 10px;
 }
 
-/* ─── Card body ─────────────────────────────────────── */
 .po-card-body {
   display: flex;
-  gap: 0;
   align-items: stretch;
 }
 
-/* Image */
 .po-img-wrap {
-  width: 220px;
+  width: 240px;
   flex-shrink: 0;
-  position: relative;
   overflow: hidden;
+  background: var(--color-paper);
 }
 
 .po-img {
-  width: 100%; height: 100%;
+  width: 100%;
+  height: 100%;
+  min-height: 170px;
   object-fit: cover;
-  filter: brightness(0.85) saturate(0.8);
-  transition: transform 0.6s ease, filter 0.5s ease;
   display: block;
-  min-height: 160px;
 }
 
-.po-card:hover .po-img {
-  transform: scale(1.06);
-  filter: brightness(0.95) saturate(0.95);
-}
-
-.po-img-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent 60%, var(--po-dark-2) 100%);
-  pointer-events: none;
-}
-
-/* Details */
 .po-details {
   flex: 1;
-  padding: 22px 26px;
+  padding: var(--card-padding);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--spacing-12);
   justify-content: center;
 }
 
 .po-vehicle-brand {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.32em;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
   text-transform: uppercase;
-  color: var(--po-gold-1);
+  color: var(--color-fog);
 }
 
 .po-vehicle-model {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.65rem;
-  letter-spacing: 0.06em;
-  color: var(--po-text);
-  line-height: 1;
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-obsidian);
 }
 
-/* Specs strip */
 .po-specs {
   display: flex;
   align-items: center;
-  padding: 10px 0;
-  border-top: 1px solid rgba(255,255,255,0.04);
-  border-bottom: 1px solid rgba(255,255,255,0.04);
+  gap: var(--spacing-8);
   flex-wrap: wrap;
-  gap: 4px;
 }
 
 .po-spec {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius-badges);
+  background: var(--surface-subtle-card);
 }
 
-.po-spec:first-child { padding-left: 0; }
-
 .po-spec-label {
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--po-muted);
+  font-size: 12px;
+  color: var(--color-fog);
 }
 
 .po-spec-value {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--po-text);
-  letter-spacing: 0.03em;
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-obsidian);
 }
 
 .po-spec-divider {
-  width: 1px; height: 28px;
-  background: rgba(255,255,255,0.06);
-  flex-shrink: 0;
+  display: none;
 }
 
-/* Bottom row: price + view detail */
 .po-bottom-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 4px;
+  margin-top: var(--spacing-4);
 }
 
 .po-price-row {
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 8px;
 }
 
 .po-price-label {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--po-muted);
+  font-size: 12px;
+  color: var(--color-fog);
 }
 
 .po-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.6rem;
-  font-weight: 600;
-  color: var(--po-gold-1);
-  letter-spacing: 0.02em;
-  line-height: 1;
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-obsidian);
 }
 
 .po-view-detail {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--po-muted);
-  transition: color var(--po-ease), letter-spacing var(--po-ease);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-obsidian);
 }
 
-.po-card:hover .po-view-detail {
-  color: var(--po-gold-1);
-  letter-spacing: 0.24em;
-}
-
-/* ─── Responsive ────────────────────────────────────── */
-@media (max-width: 600px) {
-  .po-card-body { flex-direction: column; }
-
-  .po-img-wrap { width: 100%; height: 180px; }
-  .po-img-overlay {
-    background: linear-gradient(to bottom, transparent 60%, var(--po-dark-2) 100%);
+@media (max-width: 640px) {
+  .po-card-body {
+    flex-direction: column;
   }
 
-  .po-details  { padding: 18px 20px; }
-  .po-card-top { padding: 14px 18px; }
-  .po-spec     { padding: 0 10px; }
-
-  .po-bottom-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .po-img-wrap {
+    width: 100%;
+    height: 180px;
+  }
 }

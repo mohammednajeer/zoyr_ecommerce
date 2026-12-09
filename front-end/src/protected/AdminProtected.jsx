@@ -32,7 +32,12 @@ function AdminProtected({ children }) {
   },[])
 
   if(loading){
-    return <div>Loading...</div>
+    return (
+      <div className="aw-admin-loading">
+        <div className="aw-admin-spinner" />
+        <span>Verifying administrator access...</span>
+      </div>
+    )
   }
 
   if(!isAdmin){

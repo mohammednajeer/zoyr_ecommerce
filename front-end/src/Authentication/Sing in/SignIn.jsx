@@ -1,7 +1,7 @@
 import './SignIn.css'
 import usericon from '../../assets/profile.png'
 import passwordicon from '../../assets/padlock.png'
-import logo from '../../assets/Screenshot 2025-09-21 153022.png'
+import logo from '../../assets/logoblack.png'
 import { useState, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify';

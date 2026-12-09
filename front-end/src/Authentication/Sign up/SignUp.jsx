@@ -2,7 +2,7 @@ import './SignUp.css'
 import mail from '../../assets/mail.png'
 import usericon from '../../assets/profile.png'
 import passwordicon from '../../assets/padlock.png'
-import logo from '../../assets/Screenshot 2025-09-21 153022.png'
+import logo from '../../assets/logoblack.png'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify';
@@ -86,13 +86,13 @@ function SignUp() {
 
   function getStrength(pw) {
     if (!pw) return { level: 0, label: '', color: '' }
-    if (pw.length < 6) return { level: 1, label: 'Too short', color: '#d97060' }
+    if (pw.length < 6) return { level: 1, label: 'Too short', color: '#ff5a00' }
     const has = (r) => r.test(pw)
     const score = [has(/[A-Z]/), has(/[0-9]/), has(/[^A-Za-z0-9]/), pw.length >= 10].filter(Boolean).length
-    if (score <= 1) return { level: 2, label: 'Weak', color: '#d97060' }
-    if (score === 2) return { level: 3, label: 'Fair', color: '#c8a96e' }
-    if (score === 3) return { level: 4, label: 'Good', color: '#80b070' }
-    return { level: 5, label: 'Strong', color: '#60c080' }
+    if (score <= 1) return { level: 2, label: 'Weak', color: '#ff5a00' }
+    if (score === 2) return { level: 3, label: 'Fair', color: '#71717a' }
+    if (score === 3) return { level: 4, label: 'Good', color: '#3f3f46' }
+    return { level: 5, label: 'Strong', color: '#09090b' }
   }
   const strength = getStrength(password)
 
@@ -154,7 +154,7 @@ function SignUp() {
                 <div className="su-strength-segs">
                   {[1, 2, 3, 4, 5].map(i => (
                     <div key={i} className="su-strength-seg"
-                      style={{ background: i <= strength.level ? strength.color : 'rgba(255,255,255,0.06)', transition: `background 0.3s ease ${i * 0.05}s` }} />
+                      style={{ background: i <= strength.level ? strength.color : '#ececee', transition: `background 0.3s ease ${i * 0.05}s` }} />
                   ))}
                 </div>
                 <span className="su-strength-label" style={{ color: strength.color }}>{strength.label}</span>

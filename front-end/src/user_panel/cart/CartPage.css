@@ -1,432 +1,264 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
-
-/* ── CSS Variables ─────────────────────────────── */
-:root {
-  --gold: #c9a84c;
-  --gold-light: #e8cc7a;
-  --gold-glow: rgba(201, 168, 76, 0.25);
-  --gold-dim: rgba(201, 168, 76, 0.1);
-  --surface-1: rgba(18, 18, 20, 0.97);
-  --surface-2: rgba(28, 28, 32, 0.85);
-  --surface-3: rgba(40, 40, 46, 0.6);
-  --border: rgba(201, 168, 76, 0.18);
-  --border-hover: rgba(201, 168, 76, 0.5);
-  --text-primary: #f0ece4;
-  --text-secondary: #9e9a91;
-  --text-muted: #5e5a53;
-  --red: #c0392b;
-  --red-hover: #a93226;
-  --radius-lg: 18px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
-  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-/* ── Page Background ───────────────────────────── */
+/* ═══════════════════════════════════════════
+   CART / RESERVATIONS — AWESOMIC EDITORIAL ZINC GRID
+═══════════════════════════════════════════ */
 .Cartbody {
   width: 100%;
-  min-height: 100vh;
+  min-height: calc(100vh - 72px);
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 130px 20px 100px;
-  font-family: 'Rajdhani', sans-serif;
-  color: var(--text-primary);
-  background-color: #0b0b0d;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.07) 0%, transparent 70%),
-    repeating-linear-gradient(90deg,  transparent, transparent 79px, rgba(255,255,255,0.012) 80px),
-    repeating-linear-gradient(0deg,   transparent, transparent 79px, rgba(255,255,255,0.012) 80px);
-  position: relative;
+  padding: var(--spacing-48) var(--spacing-24) var(--spacing-80);
+  font-family: var(--font-cosmica);
+  color: var(--color-graphite);
+  background: var(--surface-canvas);
 }
 
-/* Animated gold top beam */
-.Cartbody::before {
-  content: '';
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  animation: beam 4s ease-in-out infinite;
-  z-index: 100;
-}
-
-@keyframes beam {
-  0%, 100% { opacity: 0.4; transform: scaleX(0.6); }
-  50%       { opacity: 1;   transform: scaleX(1); }
-}
-
-/* ── Outer Container ───────────────────────────── */
 .cart-cont {
   width: 100%;
-  max-width: 1400px;
-  padding: 50px 50px 60px;
+  max-width: var(--page-max-width);
+  padding: var(--spacing-36);
   display: flex;
   flex-direction: column;
-  row-gap: 24px;
-  background: var(--surface-1);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  box-shadow:
-    0 0 0 1px rgba(0,0,0,0.5),
-    0 30px 80px rgba(0,0,0,0.7),
-    inset 0 0 60px rgba(201,168,76,0.02);
-  animation: fadeUp 0.7s cubic-bezier(0.4,0,0.2,1) both;
-  position: relative;
-  overflow: hidden;
+  gap: var(--spacing-24);
+  background: var(--color-snow);
+  border-radius: var(--radius-cards);
+  border: 1px solid var(--color-cloud);
 }
 
-/* Corner bracket accents */
-.cart-cont::before,
-.cart-cont::after {
-  content: '';
-  position: absolute;
-  width: 60px; height: 60px;
-  border-color: var(--gold);
-  border-style: solid;
-  opacity: 0.35;
-  pointer-events: none;
-}
-.cart-cont::before { top: 18px; left: 18px; border-width: 1px 0 0 1px; border-radius: 6px 0 0 0; }
-.cart-cont::after  { bottom: 18px; right: 18px; border-width: 0 1px 1px 0; border-radius: 0 0 6px 0; }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(32px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Page Title ────────────────────────────────── */
 .cart-cont > h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.7rem, 3.5vw, 2.6rem);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-align: center;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, #a07830 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.2;
-  margin-bottom: 4px;
+  font-size: clamp(28px, 3.5vw, var(--text-heading));
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-heading);
+  color: var(--color-obsidian);
 }
 
-/* ── Gold Divider ──────────────────────────────── */
 .gold-divider {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.3;
+  background: var(--color-cloud);
 }
 
-/* ── Empty State ───────────────────────────────── */
 .cart-cont > h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.4rem;
-  font-weight: 400;
-  color: var(--text-secondary);
+  font-size: var(--text-body-lg);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-fog);
   text-align: center;
-  letter-spacing: 0.06em;
-  padding: 40px 0;
-  opacity: 0.7;
+  padding: var(--spacing-48) 0;
 }
 
-/* ── Car Card ──────────────────────────────────── */
+/* Reserved Vehicle Card */
 .card-prd {
   width: 100%;
-  background: var(--surface-2);
+  background: var(--surface-subtle-card);
   display: flex;
   align-items: stretch;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
+  border-radius: var(--radius-3xl-2);
+  border: 1px solid var(--color-cloud);
   overflow: hidden;
-  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
-  animation: fadeUp 0.55s cubic-bezier(0.4,0,0.2,1) both;
-  position: relative;
-}
-
-.card-prd::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(201,168,76,0.03) 0%, transparent 55%);
-  pointer-events: none;
+  transition: border-color 0.2s ease;
 }
 
 .card-prd:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 24px var(--gold-glow);
+  border-color: var(--color-mist);
 }
 
-/* ── Car Image ─────────────────────────────────── */
 .prd-img {
-  width: 463px;
+  width: 340px;
   flex-shrink: 0;
   overflow: hidden;
-  background: #111;
+  background: var(--color-paper);
 }
 
 .prd-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.9) contrast(1.06);
-  transition: filter var(--transition), transform var(--transition);
+  display: block;
 }
 
-.card-prd:hover .prd-img img {
-  filter: brightness(1) contrast(1.1);
-  transform: scale(1.04);
-}
-
-/* ── Car Details ───────────────────────────────── */
 .cart-detls {
   flex: 1;
-  padding: 22px 20px;
+  padding: var(--card-padding);
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  color: var(--text-primary);
-  border-right: 1px solid var(--border);
+  gap: var(--spacing-12);
+  border-right: 1px solid var(--color-cloud);
 }
 
 .cart-detls h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.45rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  letter-spacing: 0.02em;
-  margin-bottom: 4px;
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-obsidian);
 }
 
-/* Spec pills row */
 .spec-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
-  margin: 4px 0 8px;
+  gap: var(--spacing-8);
 }
 
 .spec-row span {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  padding: 3px 12px;
-  border-right: 1px solid rgba(255,255,255,0.07);
+  font-size: 13px;
+  color: var(--color-graphite);
+  background: var(--color-snow);
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius-badges);
+  padding: 4px 10px;
 }
 
-.spec-row span:first-child { padding-left: 0; }
-.spec-row span:last-child  { border-right: none; }
-
-/* Price */
 .cart-price {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--gold-light);
-  letter-spacing: -0.01em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  font-size: 24px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-obsidian);
 }
 
-.cart-price::before {
-  content: '';
-  display: block;
-  width: 20px;
-  height: 1px;
-  background: var(--gold);
-  opacity: 0.6;
-}
-
-/* Status badge */
 .reservation-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #6fcf97;
-  background: rgba(111,207,151,0.08);
-  border: 1px solid rgba(111,207,151,0.2);
-  border-radius: 20px;
-  padding: 4px 12px;
   width: fit-content;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-snow);
+  background: var(--color-ember);
+  border-radius: var(--radius-badges);
+  padding: 4px 10px;
 }
 
-/* Delivery date */
 .delivery-section {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-top: 4px;
+  gap: 6px;
+  margin-top: var(--spacing-4);
 }
 
 .delivery-section label {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-fog);
   text-transform: uppercase;
-  color: var(--text-muted);
 }
 
 .delivery-section input[type="date"] {
   width: fit-content;
-  height: 38px;
-  background: var(--surface-3);
-  border: 1px solid rgba(255,255,255,0.07);
-  border-bottom: 2px solid rgba(201,168,76,0.25);
-  outline: none;
-  color: var(--text-primary);
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
+  height: 40px;
+  background: var(--color-snow);
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius-inputs);
   padding: 0 12px;
-  border-radius: var(--radius-sm);
-  transition: border-color var(--transition), box-shadow var(--transition);
-  -webkit-appearance: none;
-  appearance: none;
+  font-family: var(--font-cosmica);
+  font-size: 14px;
+  color: var(--color-graphite);
+  outline: none;
 }
 
 .delivery-section input[type="date"]:focus {
-  border-bottom-color: var(--gold);
-  box-shadow: 0 4px 16px rgba(201,168,76,0.1);
+  border-color: var(--color-obsidian);
 }
 
-.delivery-section input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.6) sepia(1) hue-rotate(5deg) saturate(2);
-  cursor: pointer;
-  opacity: 0.55;
-  transition: opacity var(--transition);
-}
-.delivery-section input[type="date"]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
-
-/* Info bullets */
 .reservation-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  margin-top: 4px;
+  gap: 4px;
 }
 
 .reservation-info p {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
-  line-height: 1.5;
+  font-size: 13px;
+  color: var(--color-steel);
 }
 
-/* ── Action Column ─────────────────────────────── */
+/* Action Column */
 .fnct-cart {
-  width: 190px;
+  width: 220px;
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
-  gap: 14px;
-  padding: 24px 18px;
+  gap: var(--spacing-12);
+  padding: var(--spacing-24);
+  background: var(--color-snow);
 }
 
-/* Payment button */
 .payment-btn {
   width: 100%;
-  height: 50px;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #0b0b0d;
-  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 60%, #a07830 100%);
-  border: none;
-  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: var(--font-cosmica);
+  font-size: 14px;
+  font-weight: var(--font-weight-regular);
+  color: var(--color-snow);
+  background: var(--color-obsidian);
+  border: 1.5px solid #2c2e34;
+  box-shadow: var(--shadow-subtle);
+  border-radius: var(--radius-buttons);
   cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
-  box-shadow: 0 4px 20px rgba(201,168,76,0.25);
-}
-
-.payment-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.25), transparent 55%);
-  opacity: 0;
-  transition: opacity var(--transition);
+  transition: opacity 0.2s ease;
 }
 
 .payment-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(201,168,76,0.4), 0 0 0 1px rgba(201,168,76,0.3);
-  filter: brightness(1.05);
+  opacity: 0.92;
 }
-.payment-btn:hover::before { opacity: 1; }
-.payment-btn:active { transform: translateY(0); box-shadow: 0 3px 12px rgba(201,168,76,0.2); }
 
-/* Cancel button */
 .remove-btn1 {
   width: 100%;
-  height: 44px;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #e8a0a0;
-  background: rgba(192,57,43,0.1);
-  border: 1px solid rgba(192,57,43,0.3);
-  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: var(--font-cosmica);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-iron);
+  background: var(--surface-subtle-card);
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius-buttons);
   cursor: pointer;
-  transition: background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .remove-btn1:hover {
-  background: rgba(192,57,43,0.22);
-  border-color: rgba(192,57,43,0.6);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(192,57,43,0.2);
+  background: var(--color-paper);
+  border-color: var(--color-mist);
 }
-.remove-btn1:active { transform: translateY(0); }
 
-/* ── Total Section ─────────────────────────────── */
 .ord-section {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 20px;
-  padding: 18px 24px;
-  background: rgba(201,168,76,0.04);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  padding: var(--spacing-20) var(--spacing-24);
+  background: var(--surface-subtle-card);
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius-3xl);
 }
 
 .ord-section h2 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, var(--gold-light), var(--gold));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: 0.02em;
+  font-size: var(--text-subheading);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-obsidian);
 }
 
-/* ── Responsive ────────────────────────────────── */
-@media (max-width: 720px) {
-  .cart-cont { padding: 36px 20px 48px; }
-  .card-prd { flex-direction: column; }
-  .prd-img { width: 100%; height: 200px; }
-  .cart-detls { border-right: none; border-bottom: 1px solid var(--border); }
-  .fnct-cart { width: 100%; flex-direction: row; padding: 16px 20px; }
-  .payment-btn, .remove-btn { height: 46px; }
+@media (max-width: 900px) {
+  .card-prd {
+    flex-direction: column;
+  }
+
+  .prd-img {
+    width: 100%;
+    height: 220px;
+  }
+
+  .cart-detls {
+    border-right: none;
+    border-bottom: 1px solid var(--color-cloud);
+  }
+
+  .fnct-cart {
+    width: 100%;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-cont {
+    padding: var(--spacing-20);
+  }
+
+  .fnct-cart {
+    flex-direction: column;
+  }
 }
